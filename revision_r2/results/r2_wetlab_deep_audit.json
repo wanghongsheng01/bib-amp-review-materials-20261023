@@ -1,0 +1,1963 @@
+{
+  "prespecified_primary_endpoint": "Original laboratory-reported MIC summary (mic_summary_reported.csv): lowest tested concentration precluding bacterial growth after 16-20 h incubation at 37 C in MHB.",
+  "retrospective_audit_rules_note": "Six algorithmic replicate-consensus rules (>=2/3 replicates agreeing) evaluate sensitivity of the pre-specified primary MIC summary against the 3,240 raw OD600 readings; OD600 < 0.10 serves as the primary retrospective sensitivity rule (105/108 = 97.2% cell concordance).",
+  "replicate_and_control_audit": {
+    "total_od600_readings": 3240,
+    "replicate_structure": "Three parallel replicate dilution rows per peptide x strain in the archived 96-well OD600 export (od600_raw.csv), each paired with its own row-specific untreated growth control (col 11: MHB + 5.0e5 CFU/mL inoculum) and sterile blank (col 12: sterile MHB without inoculum). Because assay dates and independent inoculum-passage identifiers are not preserved in the archived plate workbook, replicates are conservatively reported as within-assay technical replicate dilution series rather than verified multi-day biological replicates.",
+    "sterility_control": "Included on every replicate row (col 12, sterile MHB only); strain medians 0.0404-0.0435, with one anomalous blank well flagged (pp1-1 E. coli rep 2, blank OD600 = 0.3062).",
+    "growth_control": "Included on every replicate row (col 11, MHB + inoculum); strain medians 0.1297 (E. faecalis) to 0.4942 (P. aeruginosa).",
+    "positive_antibiotic_controls": "Ampicillin, polymyxin B, and daptomycin tested alongside the 27-peptide panel.",
+    "dmso_vehicle_control": "Peptides were dissolved in 1% DMSO stock and serially diluted two-fold in MHB across cols 1-10 (yielding <=0.5% final DMSO after 1:1 addition of inoculum at the highest tested concentration and lower across dilutions); however, no separate dedicated DMSO-only vehicle control column was archived in the raw 96-well OD600 workbook (explicitly disclosed as a limitation).",
+    "anomalous_blanks_gt_008": [
+      {
+        "sample_id": "pp1-1",
+        "strain": "E. coli ATCC 25922",
+        "replicate": 2,
+        "blank_od600": 0.3062,
+        "neg_ctrl_od600": 0.2008
+      }
+    ]
+  },
+  "strain_od600_controls": {
+    "ecoli": {
+      "strain_label": "E. coli ATCC 25922",
+      "n_readings": 810,
+      "n_replicate_series": 81,
+      "blank_median": 0.0435,
+      "blank_iqr": [
+        0.0432,
+        0.0439
+      ],
+      "blank_max": 0.3062,
+      "neg_ctrl_median": 0.2663,
+      "neg_ctrl_iqr": [
+        0.2322,
+        0.2934
+      ],
+      "neg_ctrl_min": 0.1608,
+      "od_010_pct_of_growth": 25.4,
+      "od_010_pct_inhibition": 74.6
+    },
+    "paeruginosa": {
+      "strain_label": "P. aeruginosa ATCC 27853",
+      "n_readings": 810,
+      "n_replicate_series": 81,
+      "blank_median": 0.0424,
+      "blank_iqr": [
+        0.0422,
+        0.043
+      ],
+      "blank_max": 0.0446,
+      "neg_ctrl_median": 0.4942,
+      "neg_ctrl_iqr": [
+        0.478,
+        0.5151
+      ],
+      "neg_ctrl_min": 0.3749,
+      "od_010_pct_of_growth": 12.7,
+      "od_010_pct_inhibition": 87.3
+    },
+    "saureus": {
+      "strain_label": "S. aureus ATCC 29213",
+      "n_readings": 810,
+      "n_replicate_series": 81,
+      "blank_median": 0.0404,
+      "blank_iqr": [
+        0.04,
+        0.0409
+      ],
+      "blank_max": 0.0447,
+      "neg_ctrl_median": 0.223,
+      "neg_ctrl_iqr": [
+        0.2134,
+        0.2382
+      ],
+      "neg_ctrl_min": 0.2012,
+      "od_010_pct_of_growth": 32.6,
+      "od_010_pct_inhibition": 67.4
+    },
+    "efaecalis": {
+      "strain_label": "E. faecalis ATCC 29212",
+      "n_readings": 810,
+      "n_replicate_series": 81,
+      "blank_median": 0.0425,
+      "blank_iqr": [
+        0.042,
+        0.043
+      ],
+      "blank_max": 0.0522,
+      "neg_ctrl_median": 0.1297,
+      "neg_ctrl_iqr": [
+        0.1258,
+        0.1351
+      ],
+      "neg_ctrl_min": 0.1084,
+      "od_010_pct_of_growth": 65.9,
+      "od_010_pct_inhibition": 34.1
+    }
+  },
+  "od600_threshold_sensitivity": [
+    {
+      "rule": "OD600 < 0.08",
+      "concordance_of_108": 99,
+      "discordant_of_108": 9,
+      "saureus_le_31_25": 6,
+      "saureus_lt_200": 6,
+      "any_strain_le_31_25": 6,
+      "any_strain_lt_200": 6
+    },
+    {
+      "rule": "OD600 < 0.10 (primary retrospective audit)",
+      "concordance_of_108": 105,
+      "discordant_of_108": 3,
+      "saureus_le_31_25": 6,
+      "saureus_lt_200": 7,
+      "any_strain_le_31_25": 6,
+      "any_strain_lt_200": 7
+    },
+    {
+      "rule": "OD600 < 0.12",
+      "concordance_of_108": 93,
+      "discordant_of_108": 15,
+      "saureus_le_31_25": 6,
+      "saureus_lt_200": 7,
+      "any_strain_le_31_25": 7,
+      "any_strain_lt_200": 10
+    },
+    {
+      "rule": "OD600 < 0.15",
+      "concordance_of_108": 66,
+      "discordant_of_108": 42,
+      "saureus_le_31_25": 9,
+      "saureus_lt_200": 13,
+      "any_strain_le_31_25": 27,
+      "any_strain_lt_200": 27
+    },
+    {
+      "rule": "Normalized growth < 10% (OD-blank)/(neg-blank)",
+      "concordance_of_108": 95,
+      "discordant_of_108": 13,
+      "saureus_le_31_25": 6,
+      "saureus_lt_200": 6,
+      "any_strain_le_31_25": 6,
+      "any_strain_lt_200": 6
+    },
+    {
+      "rule": "Normalized growth < 20% (OD-blank)/(neg-blank)",
+      "concordance_of_108": 98,
+      "discordant_of_108": 10,
+      "saureus_le_31_25": 6,
+      "saureus_lt_200": 6,
+      "any_strain_le_31_25": 6,
+      "any_strain_lt_200": 6
+    }
+  ],
+  "three_discordant_cells_od010": [
+    {
+      "sample_id": "pp1-1",
+      "strain": "S. aureus ATCC 29213",
+      "strain_key": "saureus",
+      "reported_ug_ml": 250.0,
+      "rule_call_ug_ml": 125.0,
+      "replicate_calls": [
+        250.0,
+        125.0,
+        125.0
+      ],
+      "traces": {
+        "rep1": {
+          "blank": 0.0402,
+          "neg_ctrl": 0.2122,
+          "od_by_conc": {
+            "1.95312": 0.2206,
+            "3.90625": 0.2189,
+            "7.8125": 0.2094,
+            "15.625": 0.2127,
+            "31.25": 0.1963,
+            "62.5": 0.1969,
+            "125": 0.1565,
+            "250": 0.0477,
+            "500": 0.0576,
+            "1000": 0.0535
+          }
+        },
+        "rep2": {
+          "blank": 0.0409,
+          "neg_ctrl": 0.2142,
+          "od_by_conc": {
+            "1.95312": 0.227,
+            "3.90625": 0.228,
+            "7.8125": 0.2291,
+            "15.625": 0.2072,
+            "31.25": 0.1852,
+            "62.5": 0.1953,
+            "125": 0.0877,
+            "250": 0.0501,
+            "500": 0.069,
+            "1000": 0.0549
+          }
+        },
+        "rep3": {
+          "blank": 0.0407,
+          "neg_ctrl": 0.2257,
+          "od_by_conc": {
+            "1.95312": 0.2368,
+            "3.90625": 0.2387,
+            "7.8125": 0.2216,
+            "15.625": 0.1723,
+            "31.25": 0.1547,
+            "62.5": 0.1183,
+            "125": 0.0533,
+            "250": 0.11,
+            "500": 0.5378,
+            "1000": 0.0572
+          }
+        }
+      },
+      "diagnostic_note": "Borderline partial inhibition at 125 ug/mL (OD 0.1565, 0.0877, 0.0533; 2/3 < 0.10) vs conservative original laboratory call at 250 ug/mL (OD 0.0477, 0.0501, 0.1100); both values are weak (>31.25 ug/mL) and do not affect primary active hits."
+    },
+    {
+      "sample_id": "pp1-1",
+      "strain": "E. faecalis ATCC 29212",
+      "strain_key": "efaecalis",
+      "reported_ug_ml": 125.0,
+      "rule_call_ug_ml": null,
+      "replicate_calls": [
+        null,
+        null,
+        null
+      ],
+      "traces": {
+        "rep1": {
+          "blank": 0.0419,
+          "neg_ctrl": 0.1224,
+          "od_by_conc": {
+            "1.95312": 0.1231,
+            "3.90625": 0.1228,
+            "7.8125": 0.1251,
+            "15.625": 0.1243,
+            "31.25": 0.1307,
+            "62.5": 0.1319,
+            "125": 0.1174,
+            "250": 0.1055,
+            "500": 0.1311,
+            "1000": 0.1493
+          }
+        },
+        "rep2": {
+          "blank": 0.0433,
+          "neg_ctrl": 0.123,
+          "od_by_conc": {
+            "1.95312": 0.1246,
+            "3.90625": 0.1256,
+            "7.8125": 0.1231,
+            "15.625": 0.1267,
+            "31.25": 0.1307,
+            "62.5": 0.1311,
+            "125": 0.1126,
+            "250": 0.1071,
+            "500": 0.1287,
+            "1000": 0.1436
+          }
+        },
+        "rep3": {
+          "blank": 0.043,
+          "neg_ctrl": 0.1226,
+          "od_by_conc": {
+            "1.95312": 0.121,
+            "3.90625": 0.1217,
+            "7.8125": 0.1231,
+            "15.625": 0.1246,
+            "31.25": 0.1315,
+            "62.5": 0.1325,
+            "125": 0.1119,
+            "250": 0.1049,
+            "500": 0.1255,
+            "1000": 0.141
+          }
+        }
+      },
+      "diagnostic_note": "All three replicates remain at OD 0.1049-0.1174 at 125-250 ug/mL against a low E. faecalis untreated control (0.1224-0.1230) and rise to 0.1410-0.1493 at 1000 ug/mL; strictly above OD 0.10 (algorithm calls N) vs original report 125 ug/mL."
+    },
+    {
+      "sample_id": "pp3-14",
+      "strain": "P. aeruginosa ATCC 27853",
+      "strain_key": "paeruginosa",
+      "reported_ug_ml": null,
+      "rule_call_ug_ml": 15.625,
+      "replicate_calls": [
+        15.625,
+        15.625,
+        15.625
+      ],
+      "traces": {
+        "rep1": {
+          "blank": 0.0431,
+          "neg_ctrl": 0.5087,
+          "od_by_conc": {
+            "1.95312": 0.5036,
+            "3.90625": 0.5048,
+            "7.8125": 0.519,
+            "15.625": 0.0369,
+            "31.25": 0.4907,
+            "62.5": 0.4904,
+            "125": 0.4406,
+            "250": 0.4139,
+            "500": 0.4457,
+            "1000": 0.4995
+          }
+        },
+        "rep2": {
+          "blank": 0.0431,
+          "neg_ctrl": 0.491,
+          "od_by_conc": {
+            "1.95312": 0.519,
+            "3.90625": 0.5464,
+            "7.8125": 0.5239,
+            "15.625": 0.037,
+            "31.25": 0.5234,
+            "62.5": 0.5667,
+            "125": 0.4781,
+            "250": 0.4463,
+            "500": 0.4383,
+            "1000": 0.4593
+          }
+        },
+        "rep3": {
+          "blank": 0.0429,
+          "neg_ctrl": 0.5121,
+          "od_by_conc": {
+            "1.95312": 0.5205,
+            "3.90625": 0.5082,
+            "7.8125": 0.5178,
+            "15.625": 0.0366,
+            "31.25": 0.4914,
+            "62.5": 0.459,
+            "125": 0.4364,
+            "250": 0.4129,
+            "500": 0.4606,
+            "1000": 0.4571
+          }
+        }
+      },
+      "diagnostic_note": "Non-monotone single-concentration anomaly: OD drops to 0.0366-0.0370 (below sterile MHB blank 0.0429-0.0431) exclusively at 15.625 ug/mL across all three rows while full bacterial growth (OD 0.413-0.567) persists across all six higher concentrations (31.25-1000 ug/mL). Consistent with an un-inoculated/empty-column pipetting artifact correctly judged N in the original laboratory report."
+    }
+  ],
+  "all_rules_discordant_summary": {
+    "OD600 < 0.08": 9,
+    "OD600 < 0.10 (primary retrospective audit)": 3,
+    "OD600 < 0.12": 15,
+    "OD600 < 0.15": 42,
+    "Normalized growth < 10% (OD-blank)/(neg-blank)": 13,
+    "Normalized growth < 20% (OD-blank)/(neg-blank)": 10
+  },
+  "all_rules_discordant_cells": {
+    "OD600 < 0.08": [
+      {
+        "sample_id": "pp1-1",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 500.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp1-1",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp1-3",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 62.5,
+        "rule_call_ug_ml": 125.0,
+        "replicate_calls": [
+          62.5,
+          125.0,
+          125.0
+        ]
+      },
+      {
+        "sample_id": "pp1-3",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": 250.0,
+        "replicate_calls": [
+          250.0,
+          125.0,
+          250.0
+        ]
+      },
+      {
+        "sample_id": "pp1-5",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": 250.0,
+        "replicate_calls": [
+          250.0,
+          250.0,
+          125.0
+        ]
+      },
+      {
+        "sample_id": "pp2-3",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 1000.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp2-7",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": 1000.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          1000.0,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp3-11",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 62.5,
+        "rule_call_ug_ml": 125.0,
+        "replicate_calls": [
+          125.0,
+          125.0,
+          125.0
+        ]
+      },
+      {
+        "sample_id": "pp3-14",
+        "strain": "P. aeruginosa ATCC 27853",
+        "strain_key": "paeruginosa",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 15.625,
+        "replicate_calls": [
+          15.625,
+          15.625,
+          15.625
+        ]
+      }
+    ],
+    "OD600 < 0.10 (primary retrospective audit)": [
+      {
+        "sample_id": "pp1-1",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": 250.0,
+        "rule_call_ug_ml": 125.0,
+        "replicate_calls": [
+          250.0,
+          125.0,
+          125.0
+        ]
+      },
+      {
+        "sample_id": "pp1-1",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp3-14",
+        "strain": "P. aeruginosa ATCC 27853",
+        "strain_key": "paeruginosa",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 15.625,
+        "replicate_calls": [
+          15.625,
+          15.625,
+          15.625
+        ]
+      }
+    ],
+    "OD600 < 0.12": [
+      {
+        "sample_id": "pp1-1",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": 250.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          250.0,
+          125.0,
+          62.5
+        ]
+      },
+      {
+        "sample_id": "pp1-3",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": 7.8125,
+        "replicate_calls": [
+          7.8125,
+          62.5,
+          7.8125
+        ]
+      },
+      {
+        "sample_id": "pp1-5",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 31.25,
+        "rule_call_ug_ml": 15.625,
+        "replicate_calls": [
+          15.625,
+          31.25,
+          15.625
+        ]
+      },
+      {
+        "sample_id": "pp1-8",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 62.5,
+        "replicate_calls": [
+          62.5,
+          62.5,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp2-2",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1000.0,
+        "replicate_calls": [
+          1000.0,
+          null,
+          1000.0
+        ]
+      },
+      {
+        "sample_id": "pp2-3",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 1000.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          15.625,
+          1.953125,
+          250.0
+        ]
+      },
+      {
+        "sample_id": "pp2-4",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 250.0,
+        "replicate_calls": [
+          null,
+          250.0,
+          250.0
+        ]
+      },
+      {
+        "sample_id": "pp2-7",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1000.0,
+        "replicate_calls": [
+          1000.0,
+          1000.0,
+          500.0
+        ]
+      },
+      {
+        "sample_id": "pp2-8",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 62.5,
+        "rule_call_ug_ml": 31.25,
+        "replicate_calls": [
+          31.25,
+          31.25,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-7",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 62.5,
+        "replicate_calls": [
+          62.5,
+          62.5,
+          62.5
+        ]
+      },
+      {
+        "sample_id": "pp3-9",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 15.625,
+        "replicate_calls": [
+          null,
+          15.625,
+          15.625
+        ]
+      },
+      {
+        "sample_id": "pp3-11",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 62.5,
+        "rule_call_ug_ml": 31.25,
+        "replicate_calls": [
+          31.25,
+          31.25,
+          31.25
+        ]
+      },
+      {
+        "sample_id": "pp3-13",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 31.25,
+        "rule_call_ug_ml": 15.625,
+        "replicate_calls": [
+          15.625,
+          15.625,
+          62.5
+        ]
+      },
+      {
+        "sample_id": "pp3-14",
+        "strain": "P. aeruginosa ATCC 27853",
+        "strain_key": "paeruginosa",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 15.625,
+        "replicate_calls": [
+          15.625,
+          15.625,
+          15.625
+        ]
+      },
+      {
+        "sample_id": "pp3-14",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 500.0,
+        "replicate_calls": [
+          null,
+          500.0,
+          500.0
+        ]
+      }
+    ],
+    "OD600 < 0.15": [
+      {
+        "sample_id": "pp1-1",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": 250.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          250.0,
+          125.0,
+          62.5
+        ]
+      },
+      {
+        "sample_id": "pp1-1",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp1-2",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 62.5,
+        "replicate_calls": [
+          62.5,
+          62.5,
+          62.5
+        ]
+      },
+      {
+        "sample_id": "pp1-2",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp1-3",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp1-4",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 62.5,
+        "replicate_calls": [
+          62.5,
+          250.0,
+          62.5
+        ]
+      },
+      {
+        "sample_id": "pp1-4",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp1-5",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 31.25,
+        "rule_call_ug_ml": 15.625,
+        "replicate_calls": [
+          7.8125,
+          15.625,
+          15.625
+        ]
+      },
+      {
+        "sample_id": "pp1-5",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp1-7",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 500.0,
+        "replicate_calls": [
+          500.0,
+          500.0,
+          500.0
+        ]
+      },
+      {
+        "sample_id": "pp1-7",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp1-8",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 31.25,
+        "replicate_calls": [
+          31.25,
+          31.25,
+          31.25
+        ]
+      },
+      {
+        "sample_id": "pp1-8",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp2-1",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp2-2",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp2-3",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 1000.0,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp2-4",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 250.0,
+        "replicate_calls": [
+          62.5,
+          250.0,
+          250.0
+        ]
+      },
+      {
+        "sample_id": "pp2-4",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp2-5",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp2-6",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp2-7",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp2-8",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 125.0,
+        "replicate_calls": [
+          null,
+          125.0,
+          125.0
+        ]
+      },
+      {
+        "sample_id": "pp2-8",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": 15.625,
+        "rule_call_ug_ml": 7.8125,
+        "replicate_calls": [
+          15.625,
+          7.8125,
+          7.8125
+        ]
+      },
+      {
+        "sample_id": "pp2-8",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 62.5,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-1",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 125.0,
+        "replicate_calls": [
+          62.5,
+          125.0,
+          125.0
+        ]
+      },
+      {
+        "sample_id": "pp3-1",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-2",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-3",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 7.8125,
+        "replicate_calls": [
+          15.625,
+          7.8125,
+          7.8125
+        ]
+      },
+      {
+        "sample_id": "pp3-3",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-4",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-5",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-6",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 15.625,
+        "replicate_calls": [
+          15.625,
+          7.8125,
+          15.625
+        ]
+      },
+      {
+        "sample_id": "pp3-6",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-7",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-9",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 125.0,
+        "replicate_calls": [
+          125.0,
+          125.0,
+          125.0
+        ]
+      },
+      {
+        "sample_id": "pp3-9",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-11",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 62.5,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-12",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-13",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 31.25,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          3.90625,
+          15.625,
+          31.25
+        ]
+      },
+      {
+        "sample_id": "pp3-13",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 15.625,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      },
+      {
+        "sample_id": "pp3-14",
+        "strain": "P. aeruginosa ATCC 27853",
+        "strain_key": "paeruginosa",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 15.625,
+        "replicate_calls": [
+          15.625,
+          15.625,
+          15.625
+        ]
+      },
+      {
+        "sample_id": "pp3-14",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 1.953125,
+        "replicate_calls": [
+          1.953125,
+          1.953125,
+          1.953125
+        ]
+      }
+    ],
+    "Normalized growth < 10% (OD-blank)/(neg-blank)": [
+      {
+        "sample_id": "pp1-1",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 500.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp1-1",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp1-3",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 62.5,
+        "rule_call_ug_ml": 125.0,
+        "replicate_calls": [
+          62.5,
+          125.0,
+          125.0
+        ]
+      },
+      {
+        "sample_id": "pp1-3",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          500.0,
+          125.0,
+          1000.0
+        ]
+      },
+      {
+        "sample_id": "pp1-5",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          250.0,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp2-3",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 1000.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp2-5",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 1000.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          1000.0,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp2-7",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 1000.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          1000.0,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp2-7",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": 1000.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp3-5",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": 250.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp3-11",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 62.5,
+        "rule_call_ug_ml": 250.0,
+        "replicate_calls": [
+          250.0,
+          250.0,
+          250.0
+        ]
+      },
+      {
+        "sample_id": "pp3-13",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 15.625,
+        "rule_call_ug_ml": 62.5,
+        "replicate_calls": [
+          62.5,
+          31.25,
+          62.5
+        ]
+      },
+      {
+        "sample_id": "pp3-14",
+        "strain": "P. aeruginosa ATCC 27853",
+        "strain_key": "paeruginosa",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 15.625,
+        "replicate_calls": [
+          15.625,
+          15.625,
+          15.625
+        ]
+      }
+    ],
+    "Normalized growth < 20% (OD-blank)/(neg-blank)": [
+      {
+        "sample_id": "pp1-1",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 500.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp1-1",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp1-3",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 62.5,
+        "rule_call_ug_ml": 125.0,
+        "replicate_calls": [
+          62.5,
+          125.0,
+          125.0
+        ]
+      },
+      {
+        "sample_id": "pp1-3",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": 500.0,
+        "replicate_calls": [
+          500.0,
+          125.0,
+          500.0
+        ]
+      },
+      {
+        "sample_id": "pp1-5",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 125.0,
+        "rule_call_ug_ml": 250.0,
+        "replicate_calls": [
+          250.0,
+          250.0,
+          250.0
+        ]
+      },
+      {
+        "sample_id": "pp2-3",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 1000.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp2-5",
+        "strain": "E. coli ATCC 25922",
+        "strain_key": "ecoli",
+        "reported_ug_ml": 1000.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          null,
+          1000.0,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp2-7",
+        "strain": "S. aureus ATCC 29213",
+        "strain_key": "saureus",
+        "reported_ug_ml": 1000.0,
+        "rule_call_ug_ml": null,
+        "replicate_calls": [
+          1000.0,
+          null,
+          null
+        ]
+      },
+      {
+        "sample_id": "pp3-11",
+        "strain": "E. faecalis ATCC 29212",
+        "strain_key": "efaecalis",
+        "reported_ug_ml": 62.5,
+        "rule_call_ug_ml": 250.0,
+        "replicate_calls": [
+          250.0,
+          250.0,
+          250.0
+        ]
+      },
+      {
+        "sample_id": "pp3-14",
+        "strain": "P. aeruginosa ATCC 27853",
+        "strain_key": "paeruginosa",
+        "reported_ug_ml": null,
+        "rule_call_ug_ml": 15.625,
+        "replicate_calls": [
+          15.625,
+          15.625,
+          15.625
+        ]
+      }
+    ]
+  },
+  "max_nn_id_pilot": 0.5385,
+  "max_nn_id_expanded": 0.5833,
+  "mean_nn_id_expanded": 0.4282,
+  "peptide_profiles": [
+    {
+      "sample_id": "pp1-1",
+      "design_group": "1",
+      "sequence": "LNLPKILFCSAPRTRLPGNWI",
+      "length": 21,
+      "mw_da": 2409.93,
+      "purity_pct": 95.3,
+      "charge_ph74": 2.7,
+      "hydrophobicity": 0.114,
+      "mu_H_alpha": 0.206,
+      "nn_id_pilot_dbaasp": 0.3636,
+      "nn_id_expanded_dbaasp": 0.3636,
+      "saureus_mic_ug_ml": 250.0,
+      "saureus_mic_uM": 103.74,
+      "min_mic_ug_ml": 125.0,
+      "min_mic_uM": 51.87,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp1-2",
+      "design_group": "1",
+      "sequence": "KAFFLLYFAVPFGPWS",
+      "length": 16,
+      "mw_da": 1890.26,
+      "purity_pct": 97.3,
+      "charge_ph74": 0.8,
+      "hydrophobicity": 0.582,
+      "mu_H_alpha": 0.057,
+      "nn_id_pilot_dbaasp": 0.3529,
+      "nn_id_expanded_dbaasp": 0.3889,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp1-3",
+      "design_group": "1",
+      "sequence": "CVVSLFKSKKGGLRKHGVPFKL",
+      "length": 22,
+      "mw_da": 2429.02,
+      "purity_pct": 95.6,
+      "charge_ph74": 5.74,
+      "hydrophobicity": -0.006,
+      "mu_H_alpha": 0.251,
+      "nn_id_pilot_dbaasp": 0.4091,
+      "nn_id_expanded_dbaasp": 0.4138,
+      "saureus_mic_ug_ml": 31.25,
+      "saureus_mic_uM": 12.87,
+      "min_mic_ug_ml": 31.25,
+      "min_mic_uM": 12.87,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp1-4",
+      "design_group": "1",
+      "sequence": "LLWIMLAYRLAFHRNWNAGGWKLFAVV",
+      "length": 27,
+      "mw_da": 3246.93,
+      "purity_pct": 95.1,
+      "charge_ph74": 2.84,
+      "hydrophobicity": 0.351,
+      "mu_H_alpha": 0.117,
+      "nn_id_pilot_dbaasp": 0.3448,
+      "nn_id_expanded_dbaasp": 0.375,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp1-5",
+      "design_group": "1",
+      "sequence": "LKFTFIKGKFGKSSYY",
+      "length": 16,
+      "mw_da": 1914.28,
+      "purity_pct": 96.1,
+      "charge_ph74": 3.79,
+      "hydrophobicity": 0.067,
+      "mu_H_alpha": 0.112,
+      "nn_id_pilot_dbaasp": 0.375,
+      "nn_id_expanded_dbaasp": 0.4211,
+      "saureus_mic_ug_ml": 7.8125,
+      "saureus_mic_uM": 4.08,
+      "min_mic_ug_ml": 7.8125,
+      "min_mic_uM": 4.08,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp1-7",
+      "design_group": "1",
+      "sequence": "AVCLILGLFNWGK",
+      "length": 13,
+      "mw_da": 1433.78,
+      "purity_pct": 80.3,
+      "charge_ph74": 0.7,
+      "hydrophobicity": 0.556,
+      "mu_H_alpha": 0.309,
+      "nn_id_pilot_dbaasp": 0.3889,
+      "nn_id_expanded_dbaasp": 0.4375,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp1-8",
+      "design_group": "1",
+      "sequence": "CGHLFPYWLYLGPKTPW",
+      "length": 17,
+      "mw_da": 2078.47,
+      "purity_pct": 97.5,
+      "charge_ph74": 0.74,
+      "hydrophobicity": 0.363,
+      "mu_H_alpha": 0.227,
+      "nn_id_pilot_dbaasp": 0.3333,
+      "nn_id_expanded_dbaasp": 0.3889,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp2-1",
+      "design_group": "2",
+      "sequence": "CPRTRVGSKT",
+      "length": 10,
+      "mw_da": 1104.3,
+      "purity_pct": 95.6,
+      "charge_ph74": 2.7,
+      "hydrophobicity": -0.487,
+      "mu_H_alpha": 0.19,
+      "nn_id_pilot_dbaasp": 0.3333,
+      "nn_id_expanded_dbaasp": 0.4,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp2-2",
+      "design_group": "2",
+      "sequence": "LKLLWLIKCSG",
+      "length": 11,
+      "mw_da": 1273.65,
+      "purity_pct": 99.1,
+      "charge_ph74": 1.7,
+      "hydrophobicity": 0.365,
+      "mu_H_alpha": 0.243,
+      "nn_id_pilot_dbaasp": 0.5385,
+      "nn_id_expanded_dbaasp": 0.5833,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp2-3",
+      "design_group": "2",
+      "sequence": "AKLSFGKPFANKSKYW",
+      "length": 16,
+      "mw_da": 1872.21,
+      "purity_pct": 97.4,
+      "charge_ph74": 3.8,
+      "hydrophobicity": -0.049,
+      "mu_H_alpha": 0.224,
+      "nn_id_pilot_dbaasp": 0.3889,
+      "nn_id_expanded_dbaasp": 0.4211,
+      "saureus_mic_ug_ml": 250.0,
+      "saureus_mic_uM": 133.53,
+      "min_mic_ug_ml": 250.0,
+      "min_mic_uM": 133.53,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp2-4",
+      "design_group": "2",
+      "sequence": "CNNLKLHICVKKFARYYLYGPTPYY",
+      "length": 25,
+      "mw_da": 3068.66,
+      "purity_pct": 97.5,
+      "charge_ph74": 3.64,
+      "hydrophobicity": 0.04,
+      "mu_H_alpha": 0.207,
+      "nn_id_pilot_dbaasp": 0.3143,
+      "nn_id_expanded_dbaasp": 0.3846,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Insoluble"
+    },
+    {
+      "sample_id": "pp2-5",
+      "design_group": "2",
+      "sequence": "RETGRGKRDKGNIGTALGCFRMI",
+      "length": 23,
+      "mw_da": 2536.97,
+      "purity_pct": 95.2,
+      "charge_ph74": 3.7,
+      "hydrophobicity": -0.29,
+      "mu_H_alpha": 0.167,
+      "nn_id_pilot_dbaasp": 0.3704,
+      "nn_id_expanded_dbaasp": 0.36,
+      "saureus_mic_ug_ml": 250.0,
+      "saureus_mic_uM": 98.54,
+      "min_mic_ug_ml": 250.0,
+      "min_mic_uM": 98.54,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp2-6",
+      "design_group": "2",
+      "sequence": "VGPGKKFLPK",
+      "length": 10,
+      "mw_da": 1070.35,
+      "purity_pct": 98.6,
+      "charge_ph74": 2.8,
+      "hydrophobicity": 0.003,
+      "mu_H_alpha": 0.441,
+      "nn_id_pilot_dbaasp": 0.4615,
+      "nn_id_expanded_dbaasp": 0.4615,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp2-7",
+      "design_group": "2",
+      "sequence": "FTGGKGRDWGGHSSRKKKSLGFA",
+      "length": 23,
+      "mw_da": 2464.78,
+      "purity_pct": 97.0,
+      "charge_ph74": 4.84,
+      "hydrophobicity": -0.226,
+      "mu_H_alpha": 0.138,
+      "nn_id_pilot_dbaasp": 0.3478,
+      "nn_id_expanded_dbaasp": 0.4348,
+      "saureus_mic_ug_ml": 1000.0,
+      "saureus_mic_uM": 405.72,
+      "min_mic_ug_ml": 1000.0,
+      "min_mic_uM": 405.72,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp2-8",
+      "design_group": "2",
+      "sequence": "FMPVVLTKLFGVLHFRKIY",
+      "length": 19,
+      "mw_da": 2308.91,
+      "purity_pct": 97.8,
+      "charge_ph74": 2.84,
+      "hydrophobicity": 0.363,
+      "mu_H_alpha": 0.082,
+      "nn_id_pilot_dbaasp": 0.4211,
+      "nn_id_expanded_dbaasp": 0.4737,
+      "saureus_mic_ug_ml": 15.625,
+      "saureus_mic_uM": 6.77,
+      "min_mic_ug_ml": 15.625,
+      "min_mic_uM": 6.77,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp3-1",
+      "design_group": "3",
+      "sequence": "CHLKLAILFNFLKFLKQFLGNLTYV",
+      "length": 25,
+      "mw_da": 2984.69,
+      "purity_pct": 97.2,
+      "charge_ph74": 2.74,
+      "hydrophobicity": 0.357,
+      "mu_H_alpha": 0.278,
+      "nn_id_pilot_dbaasp": 0.3846,
+      "nn_id_expanded_dbaasp": 0.4,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp3-2",
+      "design_group": "3",
+      "sequence": "HGKFFKYFNLQVCLGLARALKDGG",
+      "length": 24,
+      "mw_da": 2683.18,
+      "purity_pct": 96.0,
+      "charge_ph74": 2.74,
+      "hydrophobicity": 0.11,
+      "mu_H_alpha": 0.319,
+      "nn_id_pilot_dbaasp": 0.3704,
+      "nn_id_expanded_dbaasp": 0.4074,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp3-3",
+      "design_group": "3",
+      "sequence": "RPKQIYFFAHLRLIFGLKI",
+      "length": 19,
+      "mw_da": 2360.93,
+      "purity_pct": 95.8,
+      "charge_ph74": 3.84,
+      "hydrophobicity": 0.161,
+      "mu_H_alpha": 0.108,
+      "nn_id_pilot_dbaasp": 0.4091,
+      "nn_id_expanded_dbaasp": 0.4,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Insoluble"
+    },
+    {
+      "sample_id": "pp3-4",
+      "design_group": "3",
+      "sequence": "CLGPKLYNNWQGLGGL",
+      "length": 16,
+      "mw_da": 1733.02,
+      "purity_pct": 97.0,
+      "charge_ph74": 0.7,
+      "hydrophobicity": 0.233,
+      "mu_H_alpha": 0.265,
+      "nn_id_pilot_dbaasp": 0.4706,
+      "nn_id_expanded_dbaasp": 0.5,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp3-5",
+      "design_group": "3",
+      "sequence": "NWQPRHFLADTFCPKLKGQILR",
+      "length": 22,
+      "mw_da": 2669.16,
+      "purity_pct": 98.4,
+      "charge_ph74": 2.74,
+      "hydrophobicity": -0.114,
+      "mu_H_alpha": 0.167,
+      "nn_id_pilot_dbaasp": 0.3478,
+      "nn_id_expanded_dbaasp": 0.3913,
+      "saureus_mic_ug_ml": 250.0,
+      "saureus_mic_uM": 93.66,
+      "min_mic_ug_ml": 250.0,
+      "min_mic_uM": 93.66,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp3-6",
+      "design_group": "3",
+      "sequence": "MPKGIFFALKLLWKNFEKAI",
+      "length": 20,
+      "mw_da": 2395.0,
+      "purity_pct": 96.3,
+      "charge_ph74": 2.8,
+      "hydrophobicity": 0.264,
+      "mu_H_alpha": 0.499,
+      "nn_id_pilot_dbaasp": 0.381,
+      "nn_id_expanded_dbaasp": 0.4348,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp3-7",
+      "design_group": "3",
+      "sequence": "PKPFLWAKSDLFVKL",
+      "length": 15,
+      "mw_da": 1789.2,
+      "purity_pct": 95.0,
+      "charge_ph74": 1.8,
+      "hydrophobicity": 0.182,
+      "mu_H_alpha": 0.205,
+      "nn_id_pilot_dbaasp": 0.5,
+      "nn_id_expanded_dbaasp": 0.45,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Insoluble"
+    },
+    {
+      "sample_id": "pp3-9",
+      "design_group": "3",
+      "sequence": "GFFPGFIVLGCKTGFTPTY",
+      "length": 19,
+      "mw_da": 2052.42,
+      "purity_pct": 96.2,
+      "charge_ph74": 0.7,
+      "hydrophobicity": 0.492,
+      "mu_H_alpha": 0.109,
+      "nn_id_pilot_dbaasp": 0.45,
+      "nn_id_expanded_dbaasp": 0.45,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp3-11",
+      "design_group": "3",
+      "sequence": "FKGVAKARHRLWFL",
+      "length": 14,
+      "mw_da": 1729.12,
+      "purity_pct": 95.1,
+      "charge_ph74": 3.84,
+      "hydrophobicity": -0.025,
+      "mu_H_alpha": 0.314,
+      "nn_id_pilot_dbaasp": 0.4444,
+      "nn_id_expanded_dbaasp": 0.4706,
+      "saureus_mic_ug_ml": 15.625,
+      "saureus_mic_uM": 9.04,
+      "min_mic_ug_ml": 15.625,
+      "min_mic_uM": 9.04,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp3-12",
+      "design_group": "3",
+      "sequence": "GFPGDVFKAKAAKA",
+      "length": 14,
+      "mw_da": 1406.65,
+      "purity_pct": 97.7,
+      "charge_ph74": 1.8,
+      "hydrophobicity": 0.116,
+      "mu_H_alpha": 0.092,
+      "nn_id_pilot_dbaasp": 0.4375,
+      "nn_id_expanded_dbaasp": 0.5,
+      "saureus_mic_ug_ml": null,
+      "saureus_mic_uM": null,
+      "min_mic_ug_ml": null,
+      "min_mic_uM": null,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp3-13",
+      "design_group": "3",
+      "sequence": "KTFKKKLFLKLFYILHTPTY",
+      "length": 20,
+      "mw_da": 2530.15,
+      "purity_pct": 95.4,
+      "charge_ph74": 4.84,
+      "hydrophobicity": 0.089,
+      "mu_H_alpha": 0.18,
+      "nn_id_pilot_dbaasp": 0.4138,
+      "nn_id_expanded_dbaasp": 0.45,
+      "saureus_mic_ug_ml": 7.8125,
+      "saureus_mic_uM": 3.09,
+      "min_mic_ug_ml": 7.8125,
+      "min_mic_uM": 3.09,
+      "dmso_solubility_coa": "Soluble"
+    },
+    {
+      "sample_id": "pp3-14",
+      "design_group": "3",
+      "sequence": "CFANFQSKLHREARKLMGGAKKWPY",
+      "length": 25,
+      "mw_da": 2967.52,
+      "purity_pct": 95.9,
+      "charge_ph74": 4.74,
+      "hydrophobicity": -0.183,
+      "mu_H_alpha": 0.496,
+      "nn_id_pilot_dbaasp": 0.36,
+      "nn_id_expanded_dbaasp": 0.4,
+      "saureus_mic_ug_ml": 31.25,
+      "saureus_mic_uM": 10.53,
+      "min_mic_ug_ml": 31.25,
+      "min_mic_uM": 10.53,
+      "dmso_solubility_coa": "Soluble"
+    }
+  ]
+}

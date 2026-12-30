@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,longtable,graphicx,textcomp,xcolor,caption,float,placeins}
+\usepackage[margin=20mm]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem,fancyhdr}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\fussy
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{Supplementary material (R2 Revision)}\fancyhead[R]{Wang et al.}\fancyfoot[C]{S\thepage}
+\setlength{\headheight}{14pt}
+\renewcommand{\thesection}{S\arabic{section}}
+\newcommand{\ug}{\ensuremath{\mu\mathrm{g}/\mathrm{mL}}}
+\newcommand{\rev}[1]{\textcolor{blue}{#1}}
+\pdfstringdefDisableCommands{\def\rev#1{#1}}
+
+\title{Supplementary material (Second Revision)\\[5pt]\large Separating reconstruction, generation and antibacterial activity in antimicrobial peptide design}
+\author{Hongsheng Wang, Zihan Zeng, Fei Wu, Feng Lin and Xingxu Huang}
+\date{December 2026 (Second Revision, BIB-26-2683.R2)}
+\hypersetup{pdfauthor={Hongsheng Wang, Zihan Zeng, Fei Wu, Feng Lin and Xingxu Huang}}
+\begin{document}
+\maketitle\thispagestyle{fancy}
+Supplementary Methods describe the model architectures, molecular descriptors, homology-isolated benchmarking protocol, orthogonal evaluation metrics and confirmed broth microdilution assays. Tables S1--S6 retain all verified initial-submission computational and assay records; Section S7 documents the frozen 3,565-peptide expanded DBAASP benchmark; \rev{Sections S8--S12 and Tables S8--S12 document the upgraded 10-seed evaluation with complete FREE and AMD seed-level 95\% CIs, 320-run metric-redundancy PCA, exact 1,024-permutation Holm--Bonferroni and Benjamini--Hochberg tests, full six-rule OD$_{600}$ discordant-cell audits, exact FLOPs/compute and validation-selection ledgers (Table S11), and nested train/validation hyperparameter sweeps confirming zero test-set leakage (Table S12).}
+
+\section*{Supplementary Methods}
+\subsection*{Network architectures}
+The VAE--diffusion encoder embeds 21 input symbols (20 canonical L-amino acids and padding) into 100 channels over 48 positions, conditioned on three per-residue RDKit descriptors (MolWt, MolLogP, TPSA) and nine full-peptide global descriptors (RingCount, NumAromaticRings, NumSaturatedRings, FractionCSP3, HallKierAlpha, LabuteASA, MaxPartialCharge, MinPartialCharge, TPSA), producing $16\times 48$ posterior means and log standard deviations (1,681,549 parameters) coupled to a four-layer residual-coupling prior transform and an 18,612,994-parameter 2D U-Net conditional denoiser (20,294,543 total). Comparators include: (i) \textbf{LSTM-small} (2 layers, hidden 64, token emb 32, terminal emb 8; 62,501 params), (ii) \textbf{LSTM-matched} (2 layers, hidden 320, token emb 64, terminal emb 16, dropout 0.15; 1,344,501 params), (iii) \textbf{Transformer-LM} (4 pre-norm causal encoder layers, $d_{\mathrm{model}}=192$, 4 heads, FFN 768, dropout 0.15; 1,797,717 params), (iv) \textbf{SeqGRUVAE} (2-layer bidirectional GRU encoder + 2-layer GRU decoder, hidden 224, latent dim 64, $\beta=0.1$; 1,992,549 params) trained under CE21 vs MSE21, and (v) three closed-form statistical baselines (\textbf{Unigram}, \textbf{Bigram Markov} with Laplace $\alpha=0.5$, and \textbf{Trigram Markov} with bigram backoff when context count $<3$).
+
+\subsection*{Broth microdilution protocol, replicates, controls and six-rule OD$_{600}$ audit}
+All 27 candidate peptides were evaluated against \textit{E. coli} ATCC 25922, \textit{P. aeruginosa} ATCC 27853, \textit{S. aureus} ATCC 29213 and \textit{E. faecalis} ATCC 29212 using our laboratory's published AMPGen broth microdilution protocol \cite{ref9}. Peptides were dissolved in 1\% DMSO stock and serially diluted two-fold across columns 1--10 of sterile 96-well plates in Mueller--Hinton Broth (MHB; final concentrations 1000 down to 1.953125 \ug, 50 \textmu{}L/well), with column 11 as untreated bacterial growth control and column 12 as sterile MHB blank. Overnight MHB cultures (37~$^\circ$C with shaking) were diluted to $1.0\times 10^6$ CFU/mL in MHB; 50 \textmu{}L bacterial suspension was added to columns 1--11 (final inoculum $5.0\times 10^5$ CFU/mL, final volume 100 \textmu{}L/well, \rev{final DMSO $\leq$0.5\% at 1000 \ug{} and serially diluted two-fold thereafter}). Plates were incubated at 37~$^\circ$C for 16--20 h across three parallel replicate dilution rows (3,240 peptide OD$_{600}$ readings). \rev{Because the archived OD$_{600}$ plate export does not retain independent assay-date or passage metadata, replicates are conservatively designated within-assay technical replicate dilution series; sterility blanks (col 12), untreated growth controls (col 11) and positive reference antibiotics (ampicillin, polymyxin B, daptomycin) were included, whereas no separate dedicated DMSO-only vehicle control column was archived. The pre-specified primary endpoint is the original laboratory-reported MIC summary (\texttt{mic\_summary\_reported.csv}); six retrospective algorithmic rules ($\geq$2/3 replicate consensus at fixed OD$_{600}<0.08, 0.10, 0.12, 0.15$ and blank-normalized growth $<10\%, <20\%$) audit robustness.}
+
+\section{Original Pilot Reconstruction Records (Table S1)}
+\input{table_S1.tex}
+
+\section{Original Pilot Generation Comparisons (Table S2)}
+\input{table_S2.tex}
+
+\section{Exploratory Activity-Regression Experiments (Table S3)}
+The convolutional predictor in Table S3 adapts the cached QMAP implementation \cite{ref13} associated with the Witten and Witten regression architecture \cite{ref12} under leakage-controlled source-group validation.
+\input{table_S3.tex}
+
+\section{Exploratory Latent-Space Follow-up Routes (Table S4)}
+\input{table_S4.tex}
+
+\section{Peptide Characterization, Provenance Funnel and Antibacterial Measurements (Table S5)}
+The 27 assayed peptides originated from a 1,000-candidate screen of our earlier multimodal flow-guided VAE--diffusion pipeline (commit \texttt{e7486fb}) filtered by RDKit net charge $>0$ at pH 7.4, AMP Scanner v2 $>0.9$, instability index 10--40 and $\leq$70\% training similarity, followed by deduplication, replacement of two synthesis-difficult sequences, ordering of 30 peptides across three functional groups (8/8/14) and successful synthesis of 27 peptides (7/8/12). Programmatic verification confirmed 0/27 sequence overlap with AMPGen \cite{ref9} and max 58.3\% global Needleman--Wunsch identity against all 3,492 unique expanded DBAASP sequences.
+\input{table_S5.tex}
+
+\section{AMPGen Staged Experimental Design Context (Table S6)}
+\input{table_S6.tex}
+
+\FloatBarrier
+\section{Expanded Homology-Isolated DBAASP Benchmark Provenance (Table S7)}
+On 25 November 2026, 4,399 unique monomer antibacterial peptide records (Gram-positive and Gram-negative targets) were fetched from the official DBAASP REST API (snapshot SHA-256: \texttt{b960b9df9590cf0b752f65e8661779c4110c973d7823a2f84d1e800f0ca39fc5}). Filtering removed 602 non-canonical, 128 N-terminally modified, 81 $>48$-aa and 3 non-FREE/AMD records, retaining 3,565 eligible (sequence, terminal) entries (3,492 unique sequences; 0 RDKit failures) grouped into 1,106 connected components at $\geq$70\% global NW identity. All 59 components matching a pilot sequence and 56 pilot-homolog records were isolated into training, leaving zero cross-split pairs $\geq$70\% identity.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption*{\textbf{Table S7.} Split counts, residue totals, connected components and SHA-256 digests of the expanded DBAASP benchmark.}
+\begin{tabular}{lrrrrrl}
+\toprule
+Split & Total & FREE & AMD & Residues & Components & Cohort SHA-256 (prefix) \\
+\midrule
+Train & 3,120 & 1,727 & 1,393 & 61,166 & 883 & \texttt{958f3cfe85e1c98c} \\
+Validation & 223 & 146 & 77 & 4,497 & 116 & \texttt{15a3a7b08a15c854} \\
+Independent Test & 222 & 135 & 87 & 5,083 & 107 & \texttt{bac921db02d71187} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{\rev{Single-Checkpoint v7 Replay, 10-Seed Expanded 95\% CIs and Metric Redundancy (Table S8)}}
+\rev{Table S8a reports the $256\times 5$ replay of the four frozen v7 pilot checkpoints, explicitly measuring \emph{within-checkpoint sampling variability} from one trained checkpoint (not training-seed variability). Table S8b provides complete seed-level mean $\pm$ SD and $t$-based 95\% confidence intervals ($\mathrm{df}=9$ for $n=10$ primary models; $\mathrm{df}=2$ for $n=3$ compute-extended sensitivity) across both FREE and AMD termini on the untouched expanded independent test set ($n=222$). Table S8c reports the Spearman rank-correlation matrix across $n=320$ model--seed--terminal evaluations (PC1 = 79.51\%, PC2 = 16.52\%, PC1+PC2 = 96.02\%, $d_{\mathrm{eff}}=1.514$).}
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4.0pt}
+\caption*{\textbf{Table S8a.} Frozen v7 single-checkpoint replay ($256\times 5$ generation draws per terminal from one fixed checkpoint; \rev{quantifies sampling variability, not training-seed variability}).}
+\begin{tabular}{llrrrrrr}
+\toprule
+Frozen v7 Model & Term & MMD$^2$ (1--48) & 95\% Sampling CI & MMD$^2$ (5--48) & Tri JS & NN id & $<$5aa (\%) \\
+\midrule
+terminal\_LSTM & FREE & 0.00455$\pm$0.00035 & [0.00411, 0.00500] & 0.00455 & 0.7155 & 0.445 & 0.0\% \\
+terminal\_LSTM & AMD & 0.00483$\pm$0.00053 & [0.00418, 0.00549] & 0.00481 & 0.6748 & 0.512 & 0.1\% \\
+CE21\_DDPM & FREE & 0.02256$\pm$0.00200 & [0.02007, 0.02505] & 0.02504 & 0.7379 & 0.404 & 5.7\% \\
+CE21\_DDPM & AMD & 0.01072$\pm$0.00141 & [0.00896, 0.01247] & 0.01167 & 0.6889 & 0.433 & 6.7\% \\
+MSE21\_DDPM & FREE & 0.05431$\pm$0.00307 & [0.05050, 0.05812] & 0.04882 & 0.7828 & 0.417 & 12.7\% \\
+MSE21\_DDPM & AMD & 0.04115$\pm$0.00387 & [0.03634, 0.04595] & 0.03623 & 0.6998 & 0.445 & 14.5\% \\
+scalar\_DDPM & FREE & 0.05516$\pm$0.00310 & [0.05131, 0.05901] & 0.05658 & 0.9239 & 0.259 & 1.2\% \\
+scalar\_DDPM & AMD & 0.05025$\pm$0.00425 & [0.04497, 0.05553] & 0.05140 & 0.9106 & 0.268 & 1.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begingroup\scriptsize\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{llrrrrrrr}
+\caption*{\rev{\textbf{Table S8b.} Complete seed-level FREE and AMD de novo generation statistics on the untouched expanded DBAASP independent test set ($n=222$; 256 samples/terminal for every model; $n=10$ independent seeds for primary models, *$n=3$ for 1,000-step compute-extended sensitivity). $^{\dagger}$Lower bound truncated at 0 for non-negative MMD$^2$ when $n=3$ symmetric $t$-interval crosses 0.}}\\
+\toprule
+Model & Term & $n$ & MMD$^2$ (mean$\pm$SD) & Seed-level 95\% CI & Tri JS & $W_1(\mu_H)$ & $\geq$70\% & Div \\
+\midrule\endfirsthead
+Model & Term & $n$ & MMD$^2$ (mean$\pm$SD) & Seed-level 95\% CI & Tri JS & $W_1(\mu_H)$ & $\geq$70\% & Div \\
+\midrule\endhead
+Unigram & FREE & 10 & 0.00246$\pm$0.00060 & [0.00203, 0.00289] & 0.5859 & 0.0847 & 0.0\% & 0.800 \\
+Unigram & AMD & 10 & 0.01130$\pm$0.00070 & [0.01080, 0.01180] & 0.6814 & 0.0477 & 0.2\% & 0.770 \\
+Bigram Markov & FREE & 10 & 0.00527$\pm$0.00111 & [0.00448, 0.00606] & 0.5716 & 0.0485 & 0.1\% & 0.853 \\
+Bigram Markov & AMD & 10 & 0.01384$\pm$0.00157 & [0.01272, 0.01497] & 0.6530 & 0.1162 & 2.3\% & 0.839 \\
+Trigram Markov & FREE & 10 & 0.00536$\pm$0.00101 & [0.00464, 0.00608] & 0.5486 & 0.0280 & 0.2\% & 0.842 \\
+Trigram Markov & AMD & 10 & 0.01327$\pm$0.00146 & [0.01223, 0.01432] & 0.6141 & 0.1120 & 2.6\% & 0.828 \\
+LSTM-small & FREE & 10 & 0.00347$\pm$0.00209 & [0.00198, 0.00497] & 0.5583 & 0.0355 & 2.0\% & 0.800 \\
+LSTM-small & AMD & 10 & 0.01197$\pm$0.00144 & [0.01094, 0.01300] & 0.6184 & 0.1053 & 4.6\% & 0.778 \\
+LSTM-matched & FREE & 10 & 0.00330$\pm$0.00097 & [0.00261, 0.00400] & 0.5527 & 0.0473 & 4.8\% & 0.798 \\
+LSTM-matched & AMD & 10 & 0.01216$\pm$0.00152 & [0.01107, 0.01325] & 0.6130 & 0.1415 & 10.0\% & 0.790 \\
+Transformer-LM & FREE & 10 & 0.00351$\pm$0.00150 & [0.00244, 0.00458] & 0.5569 & 0.0352 & 2.5\% & 0.796 \\
+Transformer-LM & AMD & 10 & 0.01254$\pm$0.00170 & [0.01132, 0.01375] & 0.6288 & 0.0623 & 5.5\% & 0.785 \\
+GRU-VAE CE21 & FREE & 10 & 0.03536$\pm$0.01437 & [0.02508, 0.04564] & 0.6836 & 0.0797 & 5.0\% & 0.624 \\
+GRU-VAE CE21 & AMD & 10 & 0.03800$\pm$0.00827 & [0.03208, 0.04392] & 0.6599 & 0.1816 & 13.1\% & 0.635 \\
+GRU-VAE MSE21 & FREE & 10 & 0.06362$\pm$0.01585 & [0.05228, 0.07496] & 0.7714 & 0.1977 & 8.4\% & 0.492 \\
+GRU-VAE MSE21 & AMD & 10 & 0.07854$\pm$0.02348 & [0.06174, 0.09534] & 0.7412 & 0.2999 & 36.9\% & 0.490 \\
+CE21-DDPM ($\beta=0.1$, 300) & FREE & 10 & 0.04036$\pm$0.02910 & [0.01954, 0.06117] & 0.6815 & 0.1343 & 0.2\% & 0.805 \\
+CE21-DDPM ($\beta=0.1$, 300) & AMD & 10 & 0.06459$\pm$0.03564 & [0.03909, 0.09008] & 0.7060 & 0.1380 & 0.4\% & 0.800 \\
+MSE21-DDPM tuned (300) & FREE & 10 & 0.06203$\pm$0.02191 & [0.04636, 0.07770] & 0.7467 & 0.1678 & 0.0\% & 0.806 \\
+MSE21-DDPM tuned (300) & AMD & 10 & 0.08658$\pm$0.03118 & [0.06427, 0.10888] & 0.7921 & 0.1647 & 0.3\% & 0.812 \\
+CE21-DDPM ($\beta=1.0$, 300) & FREE & 10 & 0.11331$\pm$0.06003 & [0.07037, 0.15625] & 0.7726 & 0.0899 & 2.3\% & 0.724 \\
+CE21-DDPM ($\beta=1.0$, 300) & AMD & 10 & 0.11923$\pm$0.05881 & [0.07716, 0.16130] & 0.7652 & 0.1151 & 3.6\% & 0.729 \\
+MSE21-DDPM def. ($\beta=1.0$, 300) & FREE & 10 & 0.03082$\pm$0.02113 & [0.01571, 0.04594] & 0.7329 & 0.1094 & 0.2\% & 0.835 \\
+MSE21-DDPM def. ($\beta=1.0$, 300) & AMD & 10 & 0.04278$\pm$0.02224 & [0.02687, 0.05868] & 0.8147 & 0.1139 & 0.5\% & 0.841 \\
+CE21-DDPM ($\beta=0.1$, 1k)* & FREE & 3 & 0.02937$\pm$0.01248 & [0.00000$^{\dagger}$, 0.06036] & 0.7890 & 0.1499 & 0.0\% & 0.814 \\
+CE21-DDPM ($\beta=0.1$, 1k)* & AMD & 3 & 0.03561$\pm$0.02041 & [0.00000$^{\dagger}$, 0.08631] & 0.8548 & 0.1256 & 0.0\% & 0.835 \\
+MSE21-DDPM tuned (1k)* & FREE & 3 & 0.01503$\pm$0.00056 & [0.01365, 0.01642] & 0.6837 & 0.1064 & 0.0\% & 0.830 \\
+MSE21-DDPM tuned (1k)* & AMD & 3 & 0.02262$\pm$0.00693 & [0.00542, 0.03983] & 0.7395 & 0.1010 & 0.0\% & 0.832 \\
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{table}[H]
+\centering\footnotesize
+\caption*{\rev{\textbf{Table S8c.} Spearman rank-correlation matrix across the six low-order metrics ($n=320$ model--seed--terminal runs; PC1+PC2 = 96.02\%, $d_{\mathrm{eff}}=1.514$).}}
+\begin{tabular}{lrrrrrr}
+\toprule
+Metric & MMD$^2$ & AA JS & AA $L_1$ & Pair JS & Pair $L_1$ & Length KS \\
+\midrule
+MMD$^2$ & 1.000 & 0.901 & 0.911 & 0.601 & 0.678 & 0.368 \\
+AA JS & 0.901 & 1.000 & 0.990 & 0.773 & 0.837 & 0.301 \\
+AA $L_1$ & 0.911 & 0.990 & 1.000 & 0.750 & 0.816 & 0.312 \\
+Pair JS & 0.601 & 0.773 & 0.750 & 1.000 & 0.970 & 0.029 \\
+Pair $L_1$ & 0.678 & 0.837 & 0.816 & 0.970 & 1.000 & 0.068 \\
+Length KS & 0.368 & 0.301 & 0.312 & 0.029 & 0.068 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{\rev{Exact 10-Seed Paired Statistical Tests with Holm--Bonferroni and BH-FDR Correction (Table S9)}}
+\rev{All tests in Table S9 use the \textbf{independent training seed} ($n=10$ matched seeds: 222, 333, 444, 555, 666, 777, 888, 999, 1010, 1111) as the sole experimental and permutation unit. For each paired comparison, the exact two-sided sign-flip permutation $p$-value enumerates all $2^{10}=1,024$ sign assignments $\sigma\in\{-1,+1\}^{10}$ to the paired seed differences (minimum attainable two-sided $p=2/1,024=0.001953$). Multiplicity adjustment via Holm--Bonferroni FWER ($p_{\mathrm{Holm}}$) and Benjamini--Hochberg FDR ($q_{\mathrm{BH}}$) is applied separately within Family 1 (Endpoint-1 reconstruction, $m=6$) and Family 2 (Endpoint-2 generation, $m=10$).}
+
+\begin{table}[H]
+\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\caption*{\rev{\textbf{Table S9.} Two-sided paired $t$-tests and exact 1,024-permutation sign-flip tests across $n=10$ matched independent training seeds, with Holm--Bonferroni ($p_{\mathrm{Holm}}$) and Benjamini--Hochberg ($q_{\mathrm{BH}}$) adjusted permutation $p$-values.}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{2.8cm}rrrrr}
+\toprule
+Comparison (A vs B) & Endpoint / Cohort & Diff & $t$ & $p_t$ (raw) & $p_{\mathrm{perm}}$ & $p_{\mathrm{Holm}}$ / $q_{\mathrm{BH}}$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Family 1: Endpoint-1 sequence reconstruction ($m=6$; $n=10$ matched seeds; 1,024 sign-flips)}} \\
+CE21 vs MSE21 ($\beta$=0.01) & Pilot dev micro (\%) & +10.271 & 10.93 & $1.70\times 10^{-6}$ & 0.00195 & 0.0117 / 0.00391 \\
+CE21 vs MSE21 tuned ($\beta$=0.01) & Pilot dev macro recall (\%) & +4.771 & 3.08 & 0.0131 & 0.0176 & 0.0527 / 0.0264 \\
+CE21 pad-masked vs unmasked ($\beta$=1.0) & Pilot oracle micro (\%) & +35.749 & 13.10 & $3.65\times 10^{-7}$ & 0.00195 & 0.0117 / 0.00391 \\
+CE21 vs MSE21 tuned ($\beta$=0.1) & Expanded test micro (\%) & -0.016 & -0.02 & 0.9812 & 0.9766 & 1.000 / 0.9766 \\
+CE21 vs MSE21 tuned ($\beta$=0.1) & Expanded test macro recall (\%) & +0.214 & 0.14 & 0.8953 & 0.8750 & 1.000 / 0.9766 \\
+GRU-VAE CE21 vs MSE21 & Expanded test micro (\%) & +8.076 & 23.48 & $2.20\times 10^{-9}$ & 0.00195 & 0.0117 / 0.00391 \\
+\midrule
+\multicolumn{7}{l}{\textit{Family 2: Endpoint-2 de novo generation on untouched test ($m=10$; $n=10$ matched seeds; 1,024 sign-flips)}} \\
+LSTM-matched vs CE21-DDPM ($\beta$=0.1) & Expanded FREE MMD$^2$ & -0.03705 & -4.04 & 0.00294 & 0.00195 & 0.0195 / 0.00195 \\
+Transformer-LM vs CE21-DDPM ($\beta$=0.1) & Expanded FREE MMD$^2$ & -0.03684 & -4.04 & 0.00293 & 0.00195 & 0.0195 / 0.00195 \\
+LSTM-matched vs MSE21-DDPM tuned & Expanded FREE MMD$^2$ & -0.05873 & -8.23 & $1.77\times 10^{-5}$ & 0.00195 & 0.0195 / 0.00195 \\
+LSTM-small vs GRU-VAE CE21 & Expanded FREE MMD$^2$ & -0.03189 & -6.79 & $7.98\times 10^{-5}$ & 0.00195 & 0.0195 / 0.00195 \\
+LSTM-small vs Unigram & Expanded FREE Tri JS (bits) & -0.02758 & -6.60 & $9.96\times 10^{-5}$ & 0.00195 & 0.0195 / 0.00195 \\
+LSTM-matched vs Unigram & Expanded FREE Tri JS (bits) & -0.03312 & -7.91 & $2.43\times 10^{-5}$ & 0.00195 & 0.0195 / 0.00195 \\
+Transformer-LM vs Unigram & Expanded FREE Tri JS (bits) & -0.02900 & -5.69 & 0.00030 & 0.00195 & 0.0195 / 0.00195 \\
+LSTM-small vs Unigram & Expanded FREE $W_1(\mu_H)$ & -0.04921 & -11.17 & $1.41\times 10^{-6}$ & 0.00195 & 0.0195 / 0.00195 \\
+Transformer-LM vs Unigram & Expanded FREE $W_1(\mu_H)$ & -0.04954 & -8.27 & $1.69\times 10^{-5}$ & 0.00195 & 0.0195 / 0.00195 \\
+GRU-VAE CE21 vs MSE21 & Expanded AMD $\geq$70\% NW mem. & -0.23750 & -7.37 & $4.25\times 10^{-5}$ & 0.00195 & 0.0195 / 0.00195 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{\rev{Strain-Wise OD$_{600}$ Controls and Complete Six-Rule Discordant-Cell Audit (Table S10)}}
+\rev{Table S10a reports strain-specific sterile blank (col 12) and untreated bacterial growth-control (col 11) OD$_{600}$ distributions across all 3,240 peptide wells ($n=810$ wells/strain; 81 replicate rows/strain). Across all 324 replicate rows, one anomalous blank well exceeded OD$_{600}=0.08$ (\texttt{pp1-1} \textit{E. coli} replicate 2: blank OD$_{600}=0.3062$ vs negative control $0.2008$), which caused blank-normalized rules to reject that replicate because $\text{control}\leq\text{blank}$. Table S10b lists every discordant cell between the pre-specified primary laboratory MIC summary and each of the six retrospective audit rules.}
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4.0pt}
+\caption*{\textbf{Table S10a.} Strain-wise sterile blank (col 12) and untreated bacterial growth-control (col 11) OD$_{600}$ statistics ($n=810$ peptide wells/strain).}
+\begin{tabular}{lrrrrr}
+\toprule
+Strain & \shortstack[r]{Blank Median\\(IQR)} & \shortstack[r]{Neg. Ctrl Median\\(IQR)} & \shortstack[r]{Neg. Ctrl\\Min} & \shortstack[r]{OD 0.10\\\% Growth} & \shortstack[r]{OD 0.10\\\% Inhib.} \\
+\midrule
+\textit{E. coli} ATCC 25922 & 0.0435 (0.0432--0.0439)$^\dagger$ & 0.2663 (0.2322--0.2934) & 0.1608 & 25.4\% & 74.6\% \\
+\textit{P. aeruginosa} ATCC 27853 & 0.0424 (0.0422--0.0430) & 0.4942 (0.4780--0.5151) & 0.3749 & 12.7\% & 87.3\% \\
+\textit{S. aureus} ATCC 29213 & 0.0404 (0.0400--0.0409) & 0.2230 (0.2134--0.2382) & 0.2012 & 32.6\% & 67.4\% \\
+\textit{E. faecalis} ATCC 29212 & 0.0425 (0.0420--0.0430) & 0.1297 (0.1258--0.1351) & 0.1084 & 65.9\% & 34.1\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\rev{$^\dagger$One anomalous blank well out of 324 replicate rows (\texttt{pp1-1} \textit{E. coli} replicate 2: blank OD$_{600}=0.3062$, negative control $0.2008$). No separate dedicated DMSO-only vehicle control column was archived in the raw plate export.}
+\end{table}
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.3cm}rr>{\raggedright\arraybackslash}p{9.4cm}}
+\caption*{\rev{\textbf{Table S10b.} Complete discordant-cell inventory comparing each retrospective OD$_{600}$ / blank-normalized audit rule against the 108 pre-specified primary laboratory MIC cells (format: reported $\rightarrow$ audit call in \ug).}}\\
+\toprule
+Retrospective Audit Rule & Concord. & Disc. & Discordant Cells (Reported $\rightarrow$ Audit Call) \\
+\midrule\endfirsthead
+Retrospective Audit Rule & Concord. & Disc. & Discordant Cells (Reported $\rightarrow$ Audit Call) \\
+\midrule\endhead
+OD$_{600}$ $<$ 0.08 & 99/108 & 9 & pp1-1 (E. coli: 500$\rightarrow$N), pp1-1 (E. faecalis: 125$\rightarrow$N), pp1-3 (E. coli: 62.5$\rightarrow$125), pp1-3 (E. faecalis: 125$\rightarrow$250), pp1-5 (E. faecalis: 125$\rightarrow$250), pp2-3 (E. faecalis: 1000$\rightarrow$N), pp2-7 (S. aureus: 1000$\rightarrow$N), pp3-11 (E. faecalis: 62.5$\rightarrow$125), pp3-14 (P. aeruginosa: N$\rightarrow$15.625) \\
+OD$_{600}$ $<$ 0.10 (primary retrospective audit) & 105/108 & 3 & pp1-1 (S. aureus: 250$\rightarrow$125), pp1-1 (E. faecalis: 125$\rightarrow$N), pp3-14 (P. aeruginosa: N$\rightarrow$15.625) \\
+OD$_{600}$ $<$ 0.12 & 93/108 & 15 & pp1-1 (S. aureus: 250$\rightarrow$N), pp1-3 (E. faecalis: 125$\rightarrow$7.8125), pp1-5 (E. coli: 31.25$\rightarrow$15.625), pp1-8 (S. aureus: N$\rightarrow$62.5), pp2-2 (S. aureus: N$\rightarrow$1000), pp2-3 (E. faecalis: 1000$\rightarrow$N), pp2-4 (S. aureus: N$\rightarrow$250), pp2-7 (E. faecalis: N$\rightarrow$1000), pp2-8 (E. faecalis: 62.5$\rightarrow$31.25), pp3-7 (E. faecalis: N$\rightarrow$62.5), pp3-9 (E. faecalis: N$\rightarrow$15.625), pp3-11 (E. faecalis: 62.5$\rightarrow$31.25), pp3-13 (E. coli: 31.25$\rightarrow$15.625), pp3-14 (P. aeruginosa: N$\rightarrow$15.625), pp3-14 (E. faecalis: N$\rightarrow$500) \\
+OD$_{600}$ $<$ 0.15 & 66/108 & 42 & S. aureus ATCC 29213: 11 cells; E. faecalis ATCC 29212: 27 cells; E. coli ATCC 25922: 3 cells; P. aeruginosa ATCC 27853: 1 cells (all 27 \textit{E. faecalis} cells affected because untreated control median OD$_{600}=0.130<0.15$; full 42-cell list in \texttt{r2\_wetlab\_deep\_audit.json}). \\
+Normalized growth $<$ 10\% (OD-blank)/(neg-blank) & 95/108 & 13 & pp1-1 (E. coli: 500$\rightarrow$N), pp1-1 (E. faecalis: 125$\rightarrow$N), pp1-3 (E. coli: 62.5$\rightarrow$125), pp1-3 (E. faecalis: 125$\rightarrow$N), pp1-5 (E. faecalis: 125$\rightarrow$N), pp2-3 (E. faecalis: 1000$\rightarrow$N), pp2-5 (E. coli: 1000$\rightarrow$N), pp2-7 (E. coli: 1000$\rightarrow$N), pp2-7 (S. aureus: 1000$\rightarrow$N), pp3-5 (S. aureus: 250$\rightarrow$N), pp3-11 (E. faecalis: 62.5$\rightarrow$250), pp3-13 (E. faecalis: 15.625$\rightarrow$62.5), pp3-14 (P. aeruginosa: N$\rightarrow$15.625) \\
+Normalized growth $<$ 20\% (OD-blank)/(neg-blank) & 98/108 & 10 & pp1-1 (E. coli: 500$\rightarrow$N), pp1-1 (E. faecalis: 125$\rightarrow$N), pp1-3 (E. coli: 62.5$\rightarrow$125), pp1-3 (E. faecalis: 125$\rightarrow$500), pp1-5 (E. faecalis: 125$\rightarrow$250), pp2-3 (E. faecalis: 1000$\rightarrow$N), pp2-5 (E. coli: 1000$\rightarrow$N), pp2-7 (S. aureus: 1000$\rightarrow$N), pp3-11 (E. faecalis: 62.5$\rightarrow$250), pp3-14 (P. aeruginosa: N$\rightarrow$15.625) \\
+\bottomrule
+\end{longtable}\endgroup
+
+\FloatBarrier
+\section{\rev{Training Budgets, Measured FLOPs and Validation-Selection Protocol (Table S11)}}
+\rev{Table S11 documents exact parameter counts, batch sizes, training updates, equivalent epochs on the 3,120-peptide expanded training set, forward-plus-backward FLOPs per update profiled via PyTorch \texttt{FlopCounterMode}, total training TFLOPs per seed, hyperparameter search budgets and validation-split checkpointing rules across all comparators. Every neural model selected checkpoints strictly on the 223-peptide expanded validation split without accessing the 222-peptide independent test set.}
+
+\begingroup\scriptsize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.3cm}rr>{\raggedright\arraybackslash}p{1.7cm}rr>{\raggedright\arraybackslash}p{4.4cm}}
+\caption*{\rev{\textbf{Table S11.} Complete training budgets, profiled FLOPs, hyperparameter search scope and validation-selection protocols on the expanded DBAASP benchmark ($n_{\mathrm{train}}=3,120$, $n_{\mathrm{val}}=223$, $n_{\mathrm{test}}=222$ untouched).}}\\
+\toprule
+Comparator & Params & Batch & Updates (Epochs) & Step GF & Total TF & Hyperparameter Budget \& Selection Protocol \\
+\midrule\endfirsthead
+Comparator & Params & Batch & Updates (Epochs) & Step GF & Total TF & Hyperparameter Budget \& Selection Protocol \\
+\midrule\endhead
+Unigram / Bigram / Trigram & 0 & MLE & 0 (1.0) & 0.00 & 0.00 & Fixed Laplace $\alpha=0.5$ ($\alpha_2=0.2$, backoff $<3$); train-only MLE; 0 test access. \\
+LSTM-small & 62,501 & 32 & 800 (8.21) & 0.56 & 0.45 & Fixed v7 architecture (LR $10^{-3}$); best val token NLL every 100 steps (mean best 680); 0 test access. \\
+LSTM-matched & 1,344,501 & 32 & 800 (8.21) & 12.28 & 9.82 & Capacity-matched (hidden 320, drop 0.15, LR $8\times 10^{-4}$); best val token NLL every 100 steps (mean best 380); 0 test access. \\
+Transformer-LM & 1,797,717 & 32 & 800 (8.21) & 17.02 & 13.62 & Capacity-matched (4L, $d=192$, 4H, drop 0.15, LR $5\times 10^{-4}$); best val token NLL every 100 steps (mean best 190); 0 test access. \\
+GRU-VAE (CE21 / MSE21) & 1,992,549 & 32 & 600 (6.15) & 17.44 & 10.46 & Capacity-matched biGRU+GRU ($z=64$, $\beta=0.1$, LR $10^{-3}$); best val ELBO every 75 steps (mean best 562 CE21 / 510 MSE21); 0 test access. \\
+VAE--DDPM (standard) & 20,294,543 & 32 / 8 & 300+300 (3.08/0.77) & 15.33 / 62.53 & 23.36 & 9-config grid verified on pilot dev \& nested \texttt{val} (Table S12); best val ELBO (VAE) \& val denoising MSE (DDPM) every 50 steps; 0 test access. \\
+VAE--DDPM (extended) & 20,294,543 & 32 / 8 & 1000+1000 (10.26/2.56) & 15.33 / 62.53 & 77.86 & Extended-budget control (5.7--7.9$\times$ AR FLOPs) for tuned CE21 \& MSE21 ($\beta=0.1$, $n=3$); best val ELBO/MSE every 100 steps; 0 test access. \\
+\bottomrule
+\end{longtable}\endgroup
+
+\FloatBarrier
+\section{\rev{Nested Train-to-Validation Hyperparameter Sweep (Table S12)}}
+\rev{To rule out test-set leakage and confirm nested hyperparameter selection on the expanded cohort, all nine VAE configurations ($\beta\in\{0.01,0.1,1.0\}\times\{\text{CE21}, \text{MSE21 default}, \text{MSE21 tuned}\}$) were trained on \texttt{train} ($n=3,120$) and evaluated strictly on \texttt{val} ($n=223$) across three independent seeds without ever accessing \texttt{test} ($n=222$). Selecting $\beta=0.1$ for both CE21 and tuned MSE21 balances high validation reconstruction (95.09\% and 94.76\%) against controlled validation KL divergence (2.47 and 2.17 vs 7.13 and 14.37 at $\beta=0.01$) and lowest MSE21 prior MMD$^2$ (0.1421).}
+
+\begin{table}[H]
+\centering\scriptsize\setlength{\tabcolsep}{3.4pt}
+\caption*{\rev{\textbf{Table S12.} Nested train (3,120) $\rightarrow$ validation (223) hyperparameter sweep ($n=3$ seeds, 300 VAE updates; untouched independent test set never accessed).}}
+\begin{tabular}{llrrrrr}
+\toprule
+Model Arm & Hyperparameters & \shortstack[r]{Val Micro\\(\%)} & \shortstack[r]{Val Macro\\(\%)} & \shortstack[r]{Val Len\\MAE} & Val KL & \shortstack[r]{Val Prior\\MMD$^2$} \\
+\midrule
+CE21 (default) & $\beta=1.0$ & 21.32$\pm$11.08 & 10.29$\pm$3.80 & 0.78 & 0.11 & 0.2619 \\
+CE21 (selected) & $\beta=0.1$ & 95.09$\pm$0.71 & 85.76$\pm$0.64 & 0.02 & 2.47 & 0.1021 \\
+CE21 & $\beta=0.01$ & 99.98$\pm$0.02 & 99.95$\pm$0.08 & 0.01 & 7.13 & 0.1014 \\
+MSE21 default & $\beta=1.0, \alpha=0.5$ & 3.19$\pm$4.60 & 1.58$\pm$2.22 & 16.63 & 0.11 & 0.2576 \\
+MSE21 default & $\beta=0.1, \alpha=0.5$ & 17.67$\pm$7.13 & 8.02$\pm$3.49 & 2.73 & 0.30 & 0.2885 \\
+MSE21 default & $\beta=0.01, \alpha=0.5$ & 91.67$\pm$0.92 & 78.28$\pm$1.97 & 0.22 & 5.02 & 0.2321 \\
+MSE21 tuned & $\beta=1.0, \alpha=10.5$, LR 2e-3 & 70.25$\pm$7.50 & 43.16$\pm$7.64 & 0.02 & 0.63 & 0.1554 \\
+MSE21 tuned (selected) & $\beta=0.1, \alpha=10.5$, LR 2e-3 & 94.76$\pm$1.25 & 84.01$\pm$3.62 & 0.01 & 2.17 & 0.1421 \\
+MSE21 tuned & $\beta=0.01, \alpha=10.5$, LR 2e-3 & 95.78$\pm$1.93 & 86.35$\pm$5.50 & 0.01 & 14.37 & 0.1610 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Consolidated Reproducibility Instructions and Data/Code Availability}
+All initial-submission offline checks execute via {\small\texttt{python3 verify\_all.py}} (2,630 computational + 4,802 supplementary checks) from Zenodo (\url{https://doi.org/10.5281/zenodo.23610740}) and GitHub (\url{https://github.com/wanghongsheng01/bib-amp-review-materials-20261023}). \rev{All R2 analyses reproduce deterministically from the public GitHub release \texttt{v9-revision-r2-2026-12-30}:}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]\raggedright
+\item {\small\texttt{scripts/build\_dbaasp\_expanded.py}} rebuilds and verifies the 3,565-peptide homology-partitioned benchmark and split hashes;
+\item \rev{{\small\texttt{scripts/exp\_r2\_suite1\_10seed.py}} runs 10-seed Suite 1 (160 models with uniform \texttt{val} checkpointing, frozen v7 replays and 320-run PCA);}
+\item \rev{{\small\texttt{scripts/exp\_r2\_suite2\_10seed.py}} runs 10-seed Suite 2 (val-checkpointed VAE--DDPM, nested \texttt{val} sweep, 10-seed pilot ablations and 1,000-step extended-budget control);}
+\item \rev{{\small\texttt{scripts/audit\_r2\_wetlab\_full.py}} executes the six-rule OD$_{600}$ sensitivity and discordant-cell audit;}
+\item \rev{{\small\texttt{scripts/summarize\_r2\_all.py}} profiles exact \texttt{FlopCounterMode} FLOPs, computes 1,024-permutation Holm/BH tests and writes {\small\texttt{r2\_master\_summary.json}};}
+\item \rev{{\small\texttt{scripts/render\_r2\_figures.py}} deterministically regenerates Figures 1--5; and {\small\texttt{python3 verify\_r2.py}} verifies all hashes, JSON integrity and manuscript consistency offline.}
+\end{enumerate}
+
+\begingroup\raggedright\begin{thebibliography}{9}
+\bibitem{ref13} Lavertu A, Corbeil J, Germain P. QMAP: a benchmark for standardized evaluation of antimicrobial peptide MIC and hemolytic activity regression. \textit{Sci Rep} 2026;16:25387.
+\bibitem{ref12} Witten J, Witten Z. Deep learning regression model for antimicrobial peptide design. \textit{bioRxiv} 2019;692681.
+\bibitem{ref9} Jin S, Zeng Z, Xiong X, et al. AMPGen: an evolutionary information-reserved and diffusion-driven generative model for de novo design of antimicrobial peptides. \textit{Commun Biol} 2025;8:839. doi:10.1038/s42003-025-08282-7.
+\end{thebibliography}\endgroup
+
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=18mm]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{textcomp,url,microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{empty}
+\hypersetup{pdfauthor={Hongsheng Wang, Zihan Zeng, Fei Wu, Feng Lin and Xingxu Huang}}
+\begin{document}
+30 December 2026\par
+Dr. Shuangge Ma (Editor in Chief) and Dr. Zhenxia Chen (Deputy Editor)\par
+\textit{Briefings in Bioinformatics}\par
+Manuscript ID: BIB-26-2683.R1 (Second Revision)\par
+Article type: Problem solving protocol\par
+Title: \textit{Separating reconstruction, generation and antibacterial activity in antimicrobial peptide design}\par
+Authors: Hongsheng Wang, Zihan Zeng, Fei Wu, Feng Lin and Xingxu Huang
+
+Dear Dr. Ma and Dr. Chen,
+
+We thank you and the three reviewers for your careful re-evaluation of our revised manuscript (BIB-26-2683.R1). We are grateful that Reviewer 3 confirmed all prior concerns were addressed and Reviewer 2 recommended Minor Revision, and we thank Reviewer 1 for six sharp methodological suggestions that substantially strengthened statistical rigor, budget transparency and reporting consistency. In this Second Revision, all changes relative to R1 are highlighted in blue in the marked-up manuscript and supplement (clean copies are also provided), Alt text is retained beneath every figure legend, redundant R1 files are removed, and our complete point-by-point response is pasted directly into the ScholarOne response text box.
+
+Key enhancements completed in this Second Revision:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+\item \textbf{Ten independent training seeds, exact 1,024-permutation tests and multiplicity control (Reviewer 1 R1, R6):} All primary models and ablations now span $n=10$ independent training seeds (256 samples/terminal) with seed-level mean $\pm$ SD, seed-level 95\% CIs (complete FREE and AMD CIs in Table S8b), exact two-sided paired sign-flip permutation tests ($2^{10}=1,024$ permutations across matched seeds; min $p=0.001953$) and both Holm--Bonferroni ($p_{\mathrm{Holm}}$) and Benjamini--Hochberg ($q_{\mathrm{BH}}$) corrections (Table S9). Frozen v7 replays are explicitly distinguished as single-checkpoint sampling variability (Table S8a).
+\item \textbf{Nested train/validation selection, exact FLOPs ledger and VAE--DDPM repositioning (Reviewer 1 R3, R5):} We verified nested train (3,120) $\rightarrow$ validation (223) hyperparameter selection without accessing the 222-peptide independent test set (Table S12), standardized validation checkpointing across all neural comparators, profiled exact forward+backward FLOPs via PyTorch \texttt{FlopCounterMode} (Table S11; showing standard VAE--DDPM uses 23.36 TFLOPs vs 9.82--13.62 TFLOPs for LSTM-matched and Transformer-LM) and added a 1,000+1,000-step extended-budget VAE--DDPM control (77.86 TFLOPs). We explain the autoregressive advantage mechanistically and explicitly reposition VAE--diffusion toward descriptor-conditioned latent modeling and controlled reconstruction rather than unconditional de novo sampling.
+\item \textbf{Consistent Endpoint-3 scope, replicate/control disclosure and discordant MIC itemization (Reviewer 1 R2, R4; Reviewer 2 \#1--\#2):} Abstract, Results, Table 4, Fig. 5, Discussion and Conclusion consistently frame the 27-peptide panel ($1,000\rightarrow 30\rightarrow 27$, commit \texttt{e7486fb}) as an independent historical audit of the combined generation-plus-selection workflow (not a head-to-head wet-lab comparison of CE21, MSE21 and LSTM), emphasize unmeasured haemolysis/cytotoxicity, designate the original laboratory MIC as the pre-specified primary endpoint, disclose replicate/control provenance transparently (including absence of an archived DMSO-only vehicle control column) and itemize all three OD$_{600}<0.10$ discordant calls (plus full six-rule discordant inventories in Table S10b).
+\item \textbf{Zero-drift numerical verification and public reproducibility (Reviewer 1 R6; Reviewer 2 \#3--\#4):} Programmatic cross-checking confirmed exact agreement across JSON outputs, main text, Tables 1--4, editable Word tables, Figures 1--5, Tables S7--S12 and our response text. All R2 code, frozen datasets, scripts and offline verifiers (\texttt{verify\_r2.py}) are publicly live at \url{https://github.com/wanghongsheng01/bib-amp-review-materials-20261023} (tag \texttt{v9-revision-r2-2026-12-30}).
+\end{itemize}
+
+Sincerely,\par
+\textbf{Hongsheng Wang}\par
+Corresponding author\par
+College of Computer Science and Technology, Zhejiang University\par
+\href{mailto:wanghongsheng@zju.edu.cn}{wanghongsheng@zju.edu.cn}
+\end{document}

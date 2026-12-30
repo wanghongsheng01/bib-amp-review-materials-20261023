@@ -1,5 +1,5 @@
 {
-  "version": "v8-revision-2026-11-26",
+  "version": "v9-revision-r2-2026-12-30",
   "article_title": "Separating reconstruction, generation and antibacterial activity in antimicrobial peptide design",
   "article_type": "Problem solving protocol",
   "source_commits": {
@@ -30,7 +30,7 @@
   ],
   "archive_file_sha256": "aaf44fa8aac04d1998d73625673250c30a5991c84ecbb8f87b40eba7055f7a97",
   "archive_file_name": "BIB_AMP_v7_data_code_2026-10-24.zip",
-  "previous_version": "v7-2026-10-24",
+  "previous_version": "v8-revision-2026-11-26",
   "r1_document_sha256": {
     "revision_r1/manuscript/main_highlighted.tex": "fad74f7c8a0ad752f54f3bb35f72640271bb69e49bb4f4013b2cfda34a35aa01",
     "revision_r1/manuscript/main_highlighted.pdf": "834e1ca0247c2bdcf7e028a767287895ee43e9d3ccf7715a1579bc8ede82c91b",
@@ -43,5 +43,22 @@
     "revision_r1/manuscript/cover_letter_revision.tex": "05903ce5f59660ef82f9911cf201c767cb350abe973898b768234dc026204c6a",
     "revision_r1/manuscript/cover_letter_revision.pdf": "ab77b47947d77a87e0d73769766419f2abe3d38b548c5425600a35c5e5f70ce1",
     "revision_r1/manuscript/Tables_1_to_4_editable.docx": "0fc298f63a65d874875f6c62b87d754eabaf2a7734ad5c9e6491add275b6ab23"
+  },
+  "date": "2026-12-30",
+  "description": "Second Revision (R2) for Briefings in Bioinformatics (BIB-26-2683.R2): expands all primary models and ablations to n=10 matched independent training seeds (256 samples/terminal; 160 Suite-1 + 183 Suite-2 runs; 320-run PCA PC1+PC2=96.02%, d_eff=1.514), adds exact 2^10=1,024-permutation paired sign-flip tests with Holm-Bonferroni and BH-FDR correction, verifies nested train(3,120)->val(223) hyperparameter selection with zero test(222) access, standardizes val checkpointing across all neural comparators, profiles exact FlopCounterMode FLOPs plus a 1,000+1,000-step compute-extended VAE-DDPM control (77.86 TFLOPs), completes the 6-rule OD600 discordant-cell and control/replicate audit, and reconciles all tables, figures and manuscripts programmatically while preserving all v7 and v8 artifacts intact.",
+  "r2_document_sha256": {
+    "revision_r2/manuscript/main_highlighted.tex": "9567c6c0460663534c99f5718562ba9b6c0d69ff676733332f380cd094254ba3",
+    "revision_r2/manuscript/main_highlighted.pdf": "314970b314af34f48af75e7e6ad5f4c394e25e6bc955af3656d37a89312e3169",
+    "revision_r2/manuscript/main_clean.tex": "8ad4666714498638183fb65e5cff5d82e6af344065ed45a1155c1a8c912b4746",
+    "revision_r2/manuscript/main_clean.pdf": "7401850547ef15c714151d1440485d8d1a4e68a40513fa16f7cd348a9d9dfe2a",
+    "revision_r2/manuscript/supplement_revised.tex": "074a3bccdc7d5b333cf905f7c75bf7b1ef420e825d1b9d13cb2aff604bf2f78f",
+    "revision_r2/manuscript/supplement_revised.pdf": "19ee312a4d925391390f1353ad121017bebab74a024e2f2359f601496bd19485",
+    "revision_r2/manuscript/supplement_revised_clean.tex": "e8b97e4702a321b6e36b6ec14376b3c20237d9e6d60e32c85dc7028e2d59649f",
+    "revision_r2/manuscript/supplement_revised_clean.pdf": "069a3d57cc8a37377ae9ce2b7984526741af54c952888954de52101c13463056",
+    "revision_r2/manuscript/cover_letter_revision.tex": "efdc055192f626d0d6bde1a630fa161ce90736a2be9305f59feaf93958b53e68",
+    "revision_r2/manuscript/cover_letter_revision.pdf": "5e14be21e50b84df69d845a917872054766d884b41c3160d136f3de6e31f756f",
+    "revision_r2/manuscript/Tables_1_to_4_editable.docx": "3333a598ddb13fbbfe3d960c457704af2db6ad6c6bea446891a494723764e823",
+    "revision_r2/results/r2_master_summary.json": "d6498b1cc3277c7cdd0700e4fdd140046927cc122ab7c4beda5ac305b188cdd8",
+    "revision_r2/results/r2_wetlab_deep_audit.json": "9d1a001e2456bcc5a0e7f9aae7ae624cb7a11d2ecb5f48ddc814e4989b8bd50c"
   }
 }
